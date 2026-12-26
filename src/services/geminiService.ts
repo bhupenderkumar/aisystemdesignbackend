@@ -13,8 +13,10 @@ class GeminiService {
 
     constructor() {
         console.log('Initializing GeminiService');
-        // Hardcoded API key for testing - REMOVE IN PRODUCTION
-        const apiKey = 'AIzaSyAn3e6FC_voLm4LCB2PueQ5AcfiVq14onM';
+        const apiKey = process.env.GEMINI_API_KEY;
+        if (!apiKey) {
+            throw new Error('GEMINI_API_KEY is not set');
+        }
         const genAI = new GoogleGenerativeAI(apiKey);
         this.model = genAI.getGenerativeModel({ model: "gemini-pro" });
         
